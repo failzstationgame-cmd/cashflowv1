@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="refresh" content="0; url=pages/dashboard.html">
+    <title>CashFlow - Chargement...</title>
+</head>
+<body>
+    <p>Redirection vers CashFlow...</p>
+    <!-- À la fin de votre fichier HTML, avant </body> -->
+<script src="ai-engine.js"></script>
+<script>
+    // Initialisation de l'IA après le chargement du DOM
+    document.addEventListener('DOMContentLoaded', () => {
+        // 1. Récupérer les données existantes (à adapter selon votre structure)
+        const accounts = JSON.parse(localStorage.getItem('accounts')) || [];
+        const transactions = JSON.parse(localStorage.getItem('transactions')) || [];
+
+        // 2. Initialiser l'IA
+        const financialAI = new FinancialAI();
+        financialAI.setUserData({ accounts, transactions });
+
+        // 3. Lancer l'analyse initiale
+        financialAI.runFullAnalysis();
+
+        // 4. Stocker l'instance pour y accéder ailleurs
+        window.financialAI = financialAI;
+
+        // 5. (Optionnel) Afficher les premiers conseils
+        displayAIAdvice(financialAI.getAIState());
+    });
+
+    // Fonction basique pour afficher les conseils (à adapter à votre UI)
+    function displayAIAdvice(aiState) {
+        const adviceContainer = document.getElementById('ai-advice') ||
+                               document.createElement('div');
+        adviceContainer.id = 'ai-advice';
+
+        if (aiState.savingsOpportunities.length > 0) {
+            adviceContainer.innerHTML = '<h3>Opportunités d\'épargne</h3>';
+            aiState.savingsOpportunities.forEach(opp => {
+                adviceContainer.innerHTML += `
+                    <div class="advice-card">
+                        <h4>${financialAI.getOpportunityTypeLabel(opp.type)}</h4>
+                        <p>${opp.description} - ${opp.amount}€/mois</p>
+                        <p>Économie potentielle : ${opp.potentialSavings.toFixed(2)}€</p>
+                    </div>
+                `;
+            });
+        }
+
+        if (!document.getElementById('ai-advice')) {
+            document.body.appendChild(adviceContainer);
+        }
+    }
+</script>
+<!-- À la fin du body -->
+<script src="ai-engine.js"></script>
+<script src="app.js"></script> <!-- Votre fichier principal -->
+
+</body>
+
+</html>

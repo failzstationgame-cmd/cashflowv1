@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CashFlow - Mes Comptes</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="sidebar"></div>
+
+    <div class="main-content">
+        <div class="page-header">
+            <h1>Vos Comptes</h1>
+            <button id="add-account-btn" class="btn btn-primary">
+                <i class="fas fa-plus"></i> Ajouter un compte
+            </button>
+        </div>
+
+        <div class="accounts-list" id="accounts-list">
+            <!-- Comptes chargés dynamiquement -->
+        </div>
+    </div>
+
+    <!-- Modal Compte -->
+    <div id="account-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modal-title">Ajouter un compte</h2>
+            <form id="account-form">
+                <div class="form-group">
+                    <label for="account-name">Nom du compte</label>
+                    <input type="text" id="account-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="account-type">Type</label>
+                    <select id="account-type">
+                        <option value="current">Compte courant</option>
+                        <option value="savings">Épargne</option>
+                        <option value="credit">Carte de crédit</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="account-balance">Solde initial (€)</label>
+                    <input type="number" id="account-balance" step="0.01" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Enregistrer</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/accounts.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadSidebar();
+            loadAccounts();
+            setupAccountModal();
+        });
+    </script>
+</body>
+</html>

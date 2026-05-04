@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CashFlow - Paramètres</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="sidebar"></div>
+
+    <div class="main-content">
+        <div class="page-header">
+            <h1>Paramètres</h1>
+            <p>Personnalisez votre expérience CashFlow</p>
+        </div>
+
+        <div class="settings-container">
+            <!-- Navigation latérale des paramètres -->
+            <div class="settings-sidebar">
+                <div class="settings-menu">
+                    <div class="menu-header">
+                        <h3>Paramètres</h3>
+                    </div>
+                    <nav>
+                        <a href="#profile" class="settings-link active">
+                            <i class="fas fa-user-circle"></i>
+                            <span>Profil</span>
+                        </a>
+                        <a href="#preferences" class="settings-link">
+                            <i class="fas fa-cog"></i>
+                            <span>Préférences</span>
+                        </a>
+                        <a href="#notifications" class="settings-link">
+                            <i class="fas fa-bell"></i>
+                            <span>Notifications</span>
+                        </a>
+                        <a href="#security" class="settings-link">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Sécurité</span>
+                        </a>
+                        <a href="#data" class="settings-link">
+                            <i class="fas fa-database"></i>
+                            <span>Données</span>
+                        </a>
+                        <a href="#about" class="settings-link">
+                            <i class="fas fa-info-circle"></i>
+                            <span>À propos</span>
+                        </a>
+                    </nav>
+                </div>
+            </div>
+
+            <!-- Contenu des paramètres -->
+            <div class="settings-content">
+                <!-- Profil -->
+                <div id="profile" class="settings-section active">
+                    <div class="section-header">
+                        <h2>Profil Utilisateur</h2>
+                        <p>Gérez vos informations personnelles</p>
+                    </div>
+
+                    <div class="settings-card">
+                        <div class="profile-picture">
+                            <div class="picture-container">
+                                <img id="profile-pic-preview" src="../assets/default-profile.png" alt="Photo de profil">
+                                <div class="picture-overlay">
+                                    <i class="fas fa-camera"></i>
+                                    <input type="file" id="profile-pic-upload" accept="image/*">
+                                </div>
+                            </div>
+                        </div>
+
+                        <form id="profile-form">
+                            <div class="form-group">
+                                <label for="username">Nom d'utilisateur</label>
+                                <input type="text" id="username" placeholder="Votre nom d'utilisateur">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Adresse e-mail</label>
+                                <input type="email" id="email" placeholder="votre@email.com">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="currency">Devise par défaut</label>
+                                <select id="currency">
+                                    <option value="EUR">Euro (€)</option>
+                                    <option value="USD">Dollar ($)</option>
+                                    <option value="GBP">Livre Sterling (£)</option>
+                                    <option value="JPY">Yen (¥)</option>
+                                    <option value="CAD">Dollar Canadien (CA$)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="language">Langue</label>
+                                <select id="language">
+                                    <option value="fr">Français</option>
+                                    <option value="en">English</option>
+                                    <option value="es">Español</option>
+                                    <option value="de">Deutsch</option>
+                                </select>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" id="save-profile" class="btn btn-primary">
+                                    <i class="fas fa-save"></i> Enregistrer
+                                </button>
+                                <button type="button" id="cancel-profile" class="btn btn-secondary">
+                                    <i class="fas fa-undo"></i> Annuler
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Préférences -->
+                <div id="preferences" class="settings-section">
+                    <div class="section-header">
+                        <h2>Préférences</h2>
+                        <p>Personnalisez l'apparence et le comportement de CashFlow</p>
+                    </div>
+
+                    <div class="settings-card">
+                        <div class="form-group">
+                            <label>Thème</label>
+                            <div class="theme-selector">
+                                <button class="theme-btn active" data-theme="system">
+                                    <i class="fas fa-desktop"></i>
+                                    <span>Système</span>
+                                </button>
+                                <button class="theme-btn" data-theme="light">
+                                    <i class="fas fa-sun"></i>
+                                    <span>Clair</span>
+                                </button>
+                                <button class="theme-btn" data-theme="dark">
+                                    <i class="fas fa-moon"></i>
+                                    <span>Sombre</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="start-page">Page de démarrage</label>
+                            <select id="start-page">
+                                <option value="dashboard">Tableau de bord</option>
+                                <option value="accounts">Comptes</option>
+                                <option value="transactions">Activité</option>
+                                <option value="analytics">Analytics</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="date-format">Format de date</label>
+                            <select id="date-format">
+                                <option value="dd/mm/yyyy">JJ/MM/AAAA</option>
+                                <option value="mm/dd/yyyy">MM/JJ/AAAA</option>
+                                <option value="yyyy-mm-dd">AAAA-MM-JJ</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="decimal-separator">Séparateur décimal</label>
+                            <select id="decimal-separator">
+                                <option value=",">Virgule (1,50)</option>
+                                <option value=".">Point (1.50)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="animations">
+                                <span>Activer les animations</span>
+                            </label>
+                        </div>
+
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="confirm-deletion">
+                                <span>Demander confirmation avant suppression</span>
+                            </label>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" id="save-preferences" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Enregistrer
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notifications -->
+                <div id="notifications" class="settings-section">
+                    <div class="section-header">
+                        <h2>Notifications</h2>
+                        <p>Gérez vos alertes et notifications</p>
+                    </div>
+
+                    <div class="settings-card">
+                        <div class="notification-settings">
+                            <div class="notification-group">
+                                <h3>Alertes de solde</h3>
+                                <div class="form-group">
+                                    <label>
+                                        <input type="checkbox" id="low-balance-alert">
+                                        <span>Me notifier quand le solde est faible</span>
+                                    </label>
+                                    <div class="notification-threshold">
+                                        <label for="low-balance-amount">Seuil :</label>
+                                        <input type="number" id="low-balance-amount" min="0" value="100">
+                                        <span id="currency-symbol">€</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="notification-group">
+                                <h3>Alertes de dépenses</h3>
+                                <div class="form-group">
+                                    <label>
+                                        <input type="checkbox" id="high-expense-alert">
+                                        <span>Me notifier pour les dépenses importantes</span>
+                                    </label>
+                                    <div class="notification-threshold">
+                                        <label for="high-expense-amount">Seuil :</label>
+                                        <input type="number" id="high-expense-amount" min="0" value="500">
+                                        <span id="currency-symbol-2">€</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="notification-group">
+                                <h3>Rappels</h3>
+                                <div class="form-group">
+                                    <label>
+                                        <input type="checkbox" id="monthly-summary">
+                                        <span>Recevoir un résumé mensuel</span>
+                                    </label>
+                                </div>
+                                <div class="form-group">
+                                    <label>
+                                        <input type="checkbox" id="budget-reminders">
+                                        <span>Rappels de budget</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="notification-group">
+                                <h3>Fréquence des notifications</h3>
+                                <div class="form-group">
+                                    <label for="notification-frequency">Envoyer les notifications :</label>
+                                    <select id="notification-frequency">
+                                        <option value="immediate">Immédiatement</option>
+                                        <option value="daily">Quotidiennement (résumé)</option>
+                                        <option value="weekly">Hebdomadairement (résumé)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" id="save-notifications" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Enregistrer
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sécurité -->
+                <div id="security" class="settings-section">
+                    <div class="section-header">
+                        <h2>Sécurité</h2>
+                        <p>Protégez votre compte CashFlow</p>
+                    </div>
+
+                    <div class="settings-card">
+                        <div class="security-settings">
+                            <div class="form-group">
+                                <label for="current-password">Mot de passe actuel</label>
+                                <input type="password" id="current-password" placeholder="Mot de passe actuel">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="new-password">Nouveau mot de passe</label>
+                                <input type="password" id="new-password" placeholder="Nouveau mot de passe">
+                                <div class="password-strength">
+                                    <div class="strength-meter">
+                                        <div class="strength-bar" id="password-strength"></div>
+                                    </div>
+                                    <span id="password-strength-text">Faible</span>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="confirm-password">Confirmer le nouveau mot de passe</label>
+                                <input type="password" id="confirm-password" placeholder="Confirmer le mot de passe">
+                            </div>
+
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="two-factor">
+                                    <span>Activer l'authentification à deux facteurs</span>
+                                </label>
+                                <div class="two-factor-info">
+                                    <p>L'authentification à deux facteurs ajoute une couche de sécurité supplémentaire à votre compte.</p>
+                                    <button type="button" id="setup-2fa" class="btn btn-secondary">
+                                        <i class="fas fa-cog"></i> Configurer
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="session-timeout">
+                                    <span>Déconnexion automatique après inactivité</span>
+                                </label>
+                                <div class="timeout-options">
+                                    <select id="timeout-duration">
+                                        <option value="5">5 minutes</option>
+                                        <option value="15">15 minutes</option>
+                                        <option value="30">30 minutes</option>
+                                        <option value="60">1 heure</option>
+                                        <option value="0">Jamais</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" id="save-security" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Enregistrer
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Données -->
+                <div id="data" class="settings-section">
+                    <div class="section-header">
+                        <h2>Gestion des Données</h2>
+                        <p>Importez, exportez ou réinitialisez vos données</p>
+                    </div>
+
+                    <div class="settings-card">
+                        <div class="data-actions">
+                            <div class="data-group">
+                                <h3>Export des données</h3>
+                                <p>Exportez vos données pour les sauvegarder ou les analyser.</p>
+                                <div class="export-options">
+                                    <div class="form-group">
+                                        <label for="export-format">Format :</label>
+                                        <select id="export-format">
+                                            <option value="json">JSON</option>
+                                            <option value="csv">CSV</option>
+                                            <option value="excel">Excel</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="export-range">Période :</label>
+                                        <select id="export-range">
+                                            <option value="all">Toutes les données</option>
+                                            <option value="year">Cette année</option>
+                                            <option value="month">Ce mois-ci</option>
+                                            <option value="custom">Personnalisée</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group custom-range" style="display: none;">
+                                        <label for="export-start">Du :</label>
+                                        <input type="date" id="export-start">
+                                        <label for="export-end">Au :</label>
+                                        <input type="date" id="export-end">
+                                    </div>
+                                    <button type="button" id="export-data" class="btn btn-primary">
+                                        <i class="fas fa-download"></i> Exporter
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="data-group">
+                                <h3>Import des données</h3>
+                                <p>Importez des données depuis un fichier.</p>
+                                <div class="import-options">
+                                    <div class="form-group">
+                                        <label for="import-file">Fichier à importer :</label>
+                                        <input type="file" id="import-file" accept=".json,.csv">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>
+                                            <input type="checkbox" id="merge-data">
+                                            <span>Fusionner avec les données existantes</span>
+                                        </label>
+                                    </div>
+                                    <button type="button" id="import-data" class="btn btn-secondary">
+                                        <i class="fas fa-upload"></i> Importer
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="data-group">
+                                <h3>Réinitialisation</h3>
+                                <p>Réinitialisez toutes vos données. Cette action est irréversible.</p>
+                                <div class="reset-options">
+                                    <div class="form-group">
+                                        <label for="reset-confirm">Tapez "CONFIRMER" pour réinitialiser :</label>
+                                        <input type="text" id="reset-confirm" placeholder="CONFIRMER">
+                                    </div>
+                                    <button type="button" id="reset-data" class="btn btn-danger" disabled>
+                                        <i class="fas fa-exclamation-triangle"></i> Réinitialiser toutes les données
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- À propos -->
+                <div id="about" class="settings-section">
+                    <div class="section-header">
+                        <h2>À propos de CashFlow</h2>
+                        <p>Informations sur l'application</p>
+                    </div>
+
+                    <div class="settings-card">
+                        <div class="about-content">
+                            <div class="app-logo">
+                                <i class="fas fa-wallet"></i>
+                                <h3>CashFlow</h3>
+                                <p>Version 1.0.0</p>
+                            </div>
+
+                            <div class="app-description">
+                                <p>CashFlow est une application de gestion financière personnelle qui vous aide à suivre vos revenus, dépenses et investissements. Avec des outils d'analyse avancés et des conseils intelligents, prenez le contrôle de vos finances en toute simplicité.</p>
+                            </div>
+
+                            <div class="app-features">
+                                <h4>Fonctionnalités principales :</h4>
+                                <ul>
+                                    <li>Suivi des comptes et transactions</li>
+                                    <li>Tableaux de bord analytiques</li>
+                                    <li>Conseils financiers personnalisés</li>
+                                    <li>Import/export de données</li>
+                                    <li>Personnalisation complète</li>
+                                    <li>Sécurité avancée</li>
+                                </ul>
+                            </div>
+
+                            <div class="app-links">
+                                <a href="#" class="btn btn-secondary">
+                                    <i class="fas fa-book"></i> Documentation
+                                </a>
+                                <a href="#" class="btn btn-secondary">
+                                    <i class="fas fa-bug"></i> Signaler un bug
+                                </a>
+                                <a href="#" class="btn btn-secondary">
+                                    <i class="fas fa-lightbulb"></i> Suggérer une fonctionnalité
+                                </a>
+                            </div>
+
+                            <div class="app-credits">
+                                <p>Développé avec ❤️ par <a href="#">Votre Équipe</a></p>
+                                <p>© 2023 CashFlow. Tous droits réservés.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="confirm-reset-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Confirmer la réinitialisation</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Êtes-vous sûr de vouloir réinitialiser toutes vos données ? Cette action est irréversible et supprimera définitivement toutes vos informations.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary close-modal">Annuler</button>
+                <button type="button" id="confirm-reset" class="btn btn-danger">Réinitialiser</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="import-preview-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Aperçu de l'import</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="import-preview-content">
+                    <div class="loading">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>Chargement des données...</p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary close-modal">Annuler</button>
+                <button type="button" id="confirm-import" class="btn btn-primary">Importer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../js/main.js"></script>
+    <script src="../js/settings.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadSidebar();
+            initSettings();
+            setupSettingsNavigation();
+            setupProfileForm();
+            setupPreferences();
+            setupNotifications();
+            setupSecurity();
+            setupDataManagement();
+        });
+    </script>
+</body>
+</html>

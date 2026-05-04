@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CashFlow - Tableau de bord</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="sidebar"></div>
+
+    <div class="main-content">
+        <div class="top-bar">
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Rechercher..." id="global-search">
+            </div>
+            <button id="add-transaction-btn" class="btn btn-primary">
+                <i class="fas fa-plus"></i> Nouvelle Transaction
+            </button>
+        </div>
+
+        <div class="dashboard-header">
+            <h1>Bonjour !</h1>
+            <p>Votre pouvoir d'achat aujourd'hui : <span id="purchasing-power">0 €</span></p>
+        </div>
+
+        <div class="dashboard-cards">
+            <div class="card">
+                <div class="card-icon" style="background: #6c5ce7;">
+                    <i class="fas fa-wallet"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Solde Total</h3>
+                    <p id="total-balance">0 €</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-icon" style="background: #fd79a8;">
+                    <i class="fas fa-credit-card"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Carte Différée</h3>
+                    <p id="deferred-balance">0 € <span class="date">Prélèvement le 20</span></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="ai-suggestions">
+            <h3>Conseils du jour</h3>
+            <div id="ai-advice-container"></div>
+        </div>
+    </div>
+
+    <!-- Modal Transaction -->
+    <div id="transaction-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Ajouter une Transaction</h2>
+            <form id="transaction-form">
+                <div class="form-group">
+                    <label>Type</label>
+                    <div class="type-selector">
+                        <button type="button" class="type-btn active" data-type="expense">
+                            <i class="fas fa-minus-circle"></i> Dépense
+                        </button>
+                        <button type="button" class="type-btn" data-type="income">
+                            <i class="fas fa-plus-circle"></i> Revenu
+                        </button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Montant (€)</label>
+                    <input type="number" id="transaction-amount" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label>Catégorie</label>
+                    <div class="category-selector"></div>
+                </div>
+                <div class="form-group">
+                    <label>Compte</label>
+                    <select id="transaction-account" required></select>
+                </div>
+                <div class="form-group">
+                    <label>Date</label>
+                    <input type="date" id="transaction-date" required>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <input type="text" id="transaction-description" placeholder="Ex: Courses">
+                </div>
+                <button type="submit" class="btn btn-primary">Enregistrer</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/ai-engine.js"></script>
+    <script src="../js/transactions.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadSidebar();
+            loadDashboardData();
+            setupTransactionModal();
+            loadAIAdvice();
+        });
+    </script>
+</body>
+</html>
